@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Santiago · Analista de Dados</title>
+<meta name="description" content="Lucas Santiago de Oliveira, Analista Jr de dados no Itaú Unibanco e estudante de Ciência de Dados na FIAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--bg2:#111833;--line:#232c4d;--ink:#e8ecf4;--soft:#97a0bb;--or:#ff7a1a;--or-d:#e0600a;--cy:#38c6d9;--gr:#2fbf7a;--paper:#f5f3ee;--pink:#121212;--dark:#151b2e;--mut:#5c6378}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--dark);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+section{padding:96px 0}
+.intro{color:var(--mut);max-width:660px;margin-bottom:44px}
+.dark{background:var(--bg);color:var(--ink)}
+.dark .intro{color:var(--soft)}
+.k{color:var(--or)}
+
+.bar{position:sticky;top:0;z-index:30;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);color:var(--ink)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.bar b{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600}
+.bar nav{display:flex;gap:22px;font-size:14px}
+.bar nav a{text-decoration:none;color:var(--soft)}
+.bar nav a:hover{color:#fff}
+.bar .go{background:var(--or);color:#111;text-decoration:none;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600}
+@media(max-width:860px){.bar nav{display:none}}
+
+/* hero */
+.hero{padding:70px 0 90px;background:radial-gradient(800px 400px at 85% 10%,rgba(255,122,26,.12),transparent 60%),var(--bg);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--or)}
+.who .mono{color:var(--soft)}
+.hero h1{font-size:clamp(46px,6.5vw,78px);margin-bottom:20px}
+.lead{font-size:19px;color:var(--soft);max-width:520px;margin-bottom:30px}
+.lead b{color:#fff;font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink)}
+.btn.main{background:var(--or);border-color:var(--or);color:#111}
+
+/* classificador */
+.clf{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:"IBM Plex Mono",monospace}
+.clf-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2c3557;margin-right:5px}
+.dots i:first-child{background:var(--or)}
+.clf-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px}
+.queue{position:relative;height:250px;overflow:hidden;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.queue .lab{font-size:11px;color:var(--soft);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.msg{background:#18213f;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink);margin-bottom:8px;transition:transform .5s ease,opacity .5s ease}
+.msg.go{transform:translateX(120%);opacity:0}
+.bins{display:grid;gap:10px;align-content:start}
+.bin{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;transition:border-color .3s,background .3s}
+.bin b{font-size:18px;color:#fff}
+.bin.hit{border-color:var(--or);background:rgba(255,122,26,.1)}
+.bin span{color:var(--soft)}
+.saved{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.saved .n{font-size:44px;font-weight:600;color:var(--or);line-height:1}
+.saved .n small{font-size:16px;color:var(--soft);margin-left:4px}
+.saved p{font-size:11px;color:var(--soft);max-width:230px;text-align:right}
+.bar2{grid-column:1/-1;height:6px;background:#1b2443;border-radius:99px;overflow:hidden}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--or));transition:width .6s ease}
+.note{font-size:11px;color:var(--soft);padding:0 18px 14px}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.clf-body{grid-template-columns:1fr}.queue{height:180px}.saved{flex-direction:column;align-items:flex-start}.saved p{text-align:left}}
+
+/* resumo */
+.quick .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quick .grid>div{background:#fff;border:1px solid #e4e1d8;border-radius:12px;padding:24px}
+.quick .mono{color:var(--or-d)}
+.quick p{color:var(--mut);margin-top:8px;font-size:16px}
+.quick b{color:var(--dark)}
+@media(max-width:820px){.quick .grid{grid-template-columns:1fr}}
+
+/* itau */
+.itau .wrap>.top{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;margin-bottom:44px}
+.itau .ph img{border-radius:14px;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid #e4e1d8;border-radius:12px;padding:24px;position:relative}
+.card .big{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:600;color:var(--or-d);line-height:1;margin-bottom:12px}
+.card p{color:var(--mut);font-size:16px}
+blockquote{font-size:clamp(22px,2.6vw,28px);font-weight:600;border-left:4px solid var(--or);padding-left:20px;margin:22px 0}
+.itau .top p{color:var(--mut)}
+@media(max-width:860px){.itau .wrap>.top,.cards{grid-template-columns:1fr}}
+
+/* safras */
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;height:330px;border-bottom:1px solid var(--line);padding:0 6px;margin-bottom:26px}
+.col{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;cursor:pointer;background:none;border:0;font:inherit;color:inherit;text-align:left}
+.col .v{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--soft);margin-bottom:8px}
+.col .b{height:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--or),#b3470a);transition:height 1.1s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:.55}
+.col.cur .b{opacity:1;box-shadow:0 0 0 2px var(--or)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:0 6px;margin-bottom:30px}
+.years span{font-family:"IBM Plex Mono",monospace;color:var(--soft);font-size:13px}
+.detail{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:26px;min-height:170px}
+.detail .mono{color:var(--or)}
+.detail p{color:var(--soft);margin-top:8px}
+.detail ul{list-style:none;margin-top:12px}
+.detail li{padding:6px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+@media(max-width:600px){.chart{height:240px;gap:10px}.years{gap:10px}}
+
+/* neuron */
+.neuron .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.neuron .pics{display:grid;gap:14px}
+.neuron .ph img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.role{display:inline-block;background:var(--or);color:#111;font-weight:700;border-radius:6px;padding:4px 10px;font-size:13px;margin-bottom:16px}
+.neuron p{color:var(--soft)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.stack span{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--ink)}
+.team{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.lnk{color:var(--or);font-weight:600;text-decoration:none;border-bottom:1px solid var(--or)}
+@media(max-width:860px){.neuron .grid{grid-template-columns:1fr}}
+
+/* projetos */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pj{background:#fff;border:1px solid #e4e1d8;border-radius:12px;padding:26px;display:flex;flex-direction:column}
+.pj .mono{color:var(--mut)}
+.pj p{color:var(--mut);font-size:16px;margin:6px 0 16px;flex:1}
+.pj .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.pj .tags span{font-family:"IBM Plex Mono",monospace;font-size:11px;background:#f1eee6;border-radius:6px;padding:3px 8px}
+.pj a{font-weight:600;color:var(--or-d);text-decoration:none;font-size:15px}
+.gold{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:center;margin-top:56px;background:#fff;border:1px solid #e4e1d8;border-radius:14px;padding:26px}
+.medal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6dd8a,#b8862b);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;color:#3b2a06;font-size:13px;text-align:center;line-height:1.2}
+.gold .ph img{border-radius:8px;border:1px solid #e4e1d8}
+.gold-t{grid-column:1/-1}
+.gold-t p{color:var(--mut)}
+@media(max-width:820px){.proj-grid{grid-template-columns:1fr}.gold{grid-template-columns:1fr}}
+
+/* mapa */
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lvl{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.lvl h3{font-size:16px;margin-bottom:12px}
+.lvl ul{list-style:none}
+.lvl li{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:5px 0;color:#5f6886;display:flex;gap:8px;align-items:center;transition:color .4s}
+.lvl li:before{content:"";width:12px;height:12px;border:1px solid #3a4470;border-radius:3px;flex:none;transition:all .4s}
+.lvl li.ok{color:var(--ink)}
+.lvl li.ok:before{background:var(--or);border-color:var(--or)}
+.meter{display:flex;align-items:center;gap:16px;margin-top:28px}
+.meter .t{flex:1;height:8px;background:#1b2443;border-radius:99px;overflow:hidden}
+.meter .t i{display:block;height:100%;width:0;background:var(--or);transition:width 1.5s ease}
+.meter b{font-family:"IBM Plex Mono",monospace;color:var(--or)}
+@media(max-width:900px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.map{grid-template-columns:1fr}}
+
+/* proa */
+.proa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic .ph img{border-radius:10px;width:100%;height:220px;object-fit:cover}
+.mosaic .wide{grid-column:1/-1}
+.mosaic .wide img{height:300px}
+.proa ul{list-style:none;margin-top:18px}
+.proa li{padding:12px 0;border-top:1px solid #e4e1d8}
+.proa li b{display:block}
+.proa li span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.proa .wrap{grid-template-columns:1fr}}
+
+.contact{text-align:center}
+.contact p{color:var(--soft);max-width:560px;margin:0 auto 30px}
+.contact .btns{justify-content:center}
+footer{background:var(--bg);color:#5f6886;text-align:center;font-size:13px;padding:0 0 30px;font-family:"IBM Plex Mono",monospace}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.on{opacity:1;transform:none}
+.js .ph.rv{opacity:1;transform:none}
+.js .ph.rv img{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.js .ph.rv.on img{clip-path:inset(0)}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .ph.rv img{opacity:1;transform:none;clip-path:none;transition:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="bar"><div class="wrap">
+  <b>lucas<span class="k">.</span>santiago</b>
+  <nav>
+    <a href="#resumo">Resumo</a>
+    <a href="#itau">Itaú</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#neuron">Neuron</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#mapa">Mapa de carreira</a>
+  </nav>
+  <a class="go" href="#contato">Contato</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="who"><img src="assets/perfil.jpg" alt="Lucas Santiago" width="634" height="634"><span class="mono">Analista Jr · Ciência de Dados</span></div>
+    <h1>Lucas Santiago</h1>
+    <p class="lead">Trabalho com dados na recuperação de crédito do Itaú Unibanco. Entrei como estagiário e fui efetivado. Estudo Ciência de Dados na FIAP com <b>bolsa integral do Prouni.</b></p>
+    <div class="btns"><a class="btn main" href="#itau">Ver o que entreguei</a><a class="btn" href="https://github.com/LucasSantiag0" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+
+  <div class="clf" aria-label="Simulação de um classificador de reclamações">
+    <div class="clf-top"><span class="dots"><i></i><i></i><i></i></span><span>classificador.py</span></div>
+    <div class="clf-body">
+      <div class="queue" id="queue"><div class="lab">Fila de reclamações</div></div>
+      <div class="bins" id="bins">
+        <div class="bin"><span>Cobrança</span><b>0</b></div>
+        <div class="bin"><span>Acordo</span><b>0</b></div>
+        <div class="bin"><span>Atendimento</span><b>0</b></div>
+        <div class="bin"><span>Outros</span><b>0</b></div>
+      </div>
+      <div class="bar2"><i id="prog"></i></div>
+      <div class="saved"><div class="n"><span id="hrs">0</span><small>h/mês</small></div><p>de triagem e leitura manual que o modelo de IA tirou da equipe</p></div>
+    </div>
+    <p class="note">Simulação ilustrativa. Nenhum dado real.</p>
+  </div>
+</div></header>
+
+<section class="quick" id="resumo"><div class="wrap">
+  <h2 class="rv">Resumo em 30 segundos</h2>
+  <p class="intro rv">Para quem tem pouco tempo: o que eu faço, o que já entreguei e com o que eu trabalho.</p>
+  <div class="grid">
+    <div class="rv"><span class="mono">Hoje</span><p><b>Analista Jr de políticas de recuperação de crédito</b> no Itaú Unibanco, desde agosto de 2026.</p></div>
+    <div class="rv"><span class="mono">Resultado</span><p>Ajudei a criar um modelo de IA que classifica reclamações do Bacen e <b>economiza 26 horas por mês</b> de trabalho manual.</p></div>
+    <div class="rv"><span class="mono">Ferramentas</span><p>Python, SQL, AWS, dashboards, teste A/B, engenharia de prompt e Claude Code.</p></div>
+    <div class="rv"><span class="mono">Formação</span><p>Ciência de Dados na FIAP (Prouni 100%), com duas certificações <b>Gold</b>. Desenvolvimento Full Stack no Instituto PROA e no Senac.</p></div>
+    <div class="rv"><span class="mono">Antes do Itaú</span><p>Product Owner da Neuron IA no PROA. Jovem Aprendiz em contas a pagar na Dyna.</p></div>
+    <div class="rv"><span class="mono">Idiomas</span><p>Português nativo e inglês intermediário.</p></div>
+  </div>
+</div></section>
+
+<section class="itau" id="itau"><div class="wrap">
+  <div class="top">
+    <div class="rv">
+      <span class="mono" style="color:var(--or-d)">Itaú Unibanco · Políticas e Estratégia</span>
+      <h2 style="margin-top:10px">Do estágio à efetivação</h2>
+      <p>Entrei em maio de 2025 como estagiário em Análise de Dados. Em agosto de 2026, fui efetivado como Analista Júnior. Além do técnico, aprendi responsabilidade, organização e a trabalhar em equipe.</p>
+      <blockquote>"Que seja apenas o começo."</blockquote>
+      <p>Agradeço ao meu time, Gustavo Henriques Pereira, Gabriela Ayres e Lucas Corradini, que me acompanham no dia a dia com conhecimento, feedback e confiança.</p>
+    </div>
+    <div class="ph rv"><img src="assets/itau-time.jpg" alt="Lucas com o time no Itaú Unibanco" width="720" height="720" loading="lazy"></div>
+  </div>
+  <div class="cards">
+    <div class="card rv"><div class="big">26 h</div><h3>IA nas reclamações do Bacen</h3><p>Ajudei a desenvolver e implementar um modelo que classifica as reclamações sozinho. Saíram 26 horas por mês de triagem e leitura manual.</p></div>
+    <div class="card rv"><div class="big">AWS</div><h3>Esteiras e dashboards</h3><p>Automatizei esteiras na AWS e criei dashboards interativos para acompanhar a distribuição aos escritórios e ver as tendências de regularização a tempo.</p></div>
+    <div class="card rv"><div class="big">Safras</div><h3>O efeito real das políticas</h3><p>Estruturei acompanhamentos comparativos de safras para medir se as novas diretrizes da área funcionam de verdade na carteira.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="trajetoria"><div class="wrap">
+  <h2 class="rv">Minha trajetória, em safras</h2>
+  <p class="intro rv">No trabalho, eu comparo safras para ver o que mudou de um período para o outro. Fiz o mesmo com a minha carreira. Toque em cada ano.</p>
+  <div class="chart" id="chart">
+    <button class="col" type="button" data-h="28"><span class="v">Aprendiz</span><span class="b"></span></button>
+    <button class="col" type="button" data-h="50"><span class="v">Dev Full Stack</span><span class="b"></span></button>
+    <button class="col" type="button" data-h="74"><span class="v">Dados</span><span class="b"></span></button>
+    <button class="col" type="button" data-h="100"><span class="v">Analista Jr</span><span class="b"></span></button>
+  </div>
+  <div class="years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+  <div class="detail rv" id="detail" aria-live="polite"></div>
+</div></section>
+
+<section class="dark neuron" id="neuron" style="padding-top:0"><div class="wrap">
+  <div class="grid">
+    <div class="rv">
+      <span class="role">Product Owner</span>
+      <h2>Neuron IA</h2>
+      <p>Uma plataforma educacional para estudantes da rede pública que querem fazer intercâmbio, mas não sabem por onde começar. Foi o projeto final do Instituto PROA, e eu apresentei a Neuron no Demoday, na FAAP.</p>
+      <p style="margin-top:14px">Liderei a equipe como Product Owner e apresentei o projeto no Demoday. A API que liga o site ao banco de dados está no meu GitHub, feita em parceria com o Guilherme.</p>
+      <div class="stack"><span>C#</span><span>ASP.NET Core</span><span>Entity Framework</span><span>REST</span><span>JWT</span><span>SQL Server</span><span>Swagger</span></div>
+      <a class="lnk" href="https://github.com/LucasSantiag0/API-Neuron" target="_blank" rel="noopener">Ver a API no GitHub</a>
+      <p class="team">Equipe: Guilherme Campelo, Jenifer Carvalho, Caio Eduardo de Souza, Stefany Gomes, Vinicius Santana, Gian Luiggi Bueno, Guilherme Magalhães e eu.</p>
+    </div>
+    <div class="pics">
+      <div class="ph rv"><img src="assets/demoday-palco.jpg" alt="Lucas apresentando a Neuron no Demoday do PROA" width="720" height="540" loading="lazy"></div>
+      <div class="ph rv"><img src="assets/demoday-equipe.jpg" alt="Equipe da Neuron no palco do Demoday" width="720" height="540" loading="lazy"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <h2 class="rv">Projetos de dados</h2>
+  <p class="intro rv">O que eu construí na FIAP e por conta própria. Todo o código está no meu GitHub.</p>
+  <div class="proj-grid">
+    <div class="pj rv"><span class="mono">2026 · Python</span><h3>LocaPredict</h3><p>Um dashboard de AIOps que agrupa dados com KMeans e faz previsões com Holt-Winters, com prioridades de crítica a muito baixa.</p><div class="tags"><span>Streamlit</span><span>KMeans</span><span>PCA</span><span>Holt-Winters</span><span>Plotly</span></div><a href="https://github.com/LucasSantiag0/LocaPredict" target="_blank" rel="noopener">Ver o código</a></div>
+    <div class="pj rv"><span class="mono">2025 · FIAP</span><h3>Click Segmenta</h3><p>Um dashboard de segmentação, com clusters, segmentos, predições e filtros.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span></div><a href="https://github.com/LucasSantiag0/click-segmenta" target="_blank" rel="noopener">Ver o código</a></div>
+    <div class="pj rv"><span class="mono">2025 · Global Solution FIAP</span><h3>Gestão de risco de desastres</h3><p>Um painel de alertas de enchentes e deslizamentos, com mapas de risco, previsões e o público que a solução atende.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Recharts</span></div><a href="https://github.com/LucasSantiag0/GS_AOD" target="_blank" rel="noopener">Ver o código</a></div>
+    <div class="pj rv"><span class="mono">2025 · FIAP</span><h3>SAC com vídeo</h3><p>Meu primeiro trabalho na FIAP: um sistema de avaliação que recebe nota, comentário e vídeo, e guarda tudo em CSV.</p><div class="tags"><span>Python</span><span>CSV</span></div><a href="https://github.com/LucasSantiag0/SAC-FIAP" target="_blank" rel="noopener">Ver o código</a></div>
+  </div>
+
+  <div class="gold rv">
+    <div class="medal">GOLD<br>FIAP</div>
+    <div class="ph"><img src="assets/cert-modelagem.jpg" alt="Certificado FIAP Gold em Modelagem, Programação e Qualidade de Dados" width="720" height="490" loading="lazy"></div>
+    <div class="ph"><img src="assets/cert-bigdata.jpg" alt="Certificado FIAP Gold em Arquitetura de Analytics e Big Data" width="720" height="486" loading="lazy"></div>
+    <div class="gold-t"><h3>Duas certificações com badge de ouro</h3><p>Modelagem, Programação e Qualidade de Dados (junho de 2025) e Arquitetura de Analytics e Big Data (dezembro de 2025). Conteúdos práticos que eu levei para o estágio.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="mapa"><div class="wrap">
+  <h2 class="rv">O mapa que eu desenhei em 2024</h2>
+  <p class="intro rv">No PROA, publiquei no GitHub um mapa de carreira, de desenvolvedor júnior até cientista de dados sênior. Aqui estão as etapas, com o que já apareceu nos meus projetos e no meu trabalho marcado em laranja.</p>
+  <div class="map" id="map">
+    <div class="lvl rv"><h3>Desenvolvedor Júnior</h3><ul><li data-ok>JavaScript</li><li data-ok>HTML/CSS</li><li data-ok>SQL</li><li data-ok>ASP.NET</li><li data-ok>C#</li></ul></div>
+    <div class="lvl rv"><h3>Desenvolvedor Pleno</h3><ul><li data-ok>Python</li><li>Django</li><li data-ok>React</li><li>Node.js</li><li data-ok>SQL Server</li><li>MongoDB</li></ul></div>
+    <div class="lvl rv"><h3>Cientista de Dados Júnior</h3><ul><li data-ok>Python</li><li>R</li><li data-ok>Pandas</li><li data-ok>Numpy</li><li>Jupyter Notebook</li><li>Matplotlib/Seaborn</li></ul></div>
+    <div class="lvl rv"><h3>Cientista de Dados Pleno</h3><ul><li>TensorFlow</li><li>Keras</li><li data-ok>Scikit-Learn</li><li data-ok>SQL</li><li>PySpark</li><li>Docker</li></ul></div>
+  </div>
+  <div class="meter rv"><div class="t"><i id="mfill"></i></div><b id="mtxt">0 de 0</b></div>
+  <p class="rv" style="color:var(--soft);font-size:14px;margin-top:12px">O mapa original tem ainda as trilhas de Engenharia de Dados e Cientista de Dados Sênior. <a class="lnk" href="https://github.com/LucasSantiag0/carrer-roadmap" target="_blank" rel="noopener">Ver o mapa completo</a></p>
+</div></section>
+
+<section class="proa"><div class="wrap">
+  <div class="mosaic">
+    <div class="ph rv wide"><img src="assets/proa-turma.jpg" alt="Turma do Instituto PROA com o professor" width="720" height="540" loading="lazy"></div>
+    <div class="ph rv"><img src="assets/oracle.jpg" alt="Fachada da Oracle em São Paulo" width="432" height="576" loading="lazy"></div>
+    <div class="ph rv"><img src="assets/prouni.jpg" alt="Tela de aprovação no Prouni da FIAP" width="720" height="745" loading="lazy" style="object-position:50% 20%"></div>
+  </div>
+  <div class="rv">
+    <span class="mono" style="color:var(--or-d)">Instituto PROA · 2024</span>
+    <h2 style="margin-top:10px">Uma vez PROANO, sempre PROANO</h2>
+    <p style="color:var(--mut)">Passei num processo seletivo com mais de 3 mil candidatos e encarei seis meses intensivos de aula. Foi no PROA que eu descobri a programação e, principalmente, a área de dados.</p>
+    <ul>
+      <li><b>Visita à Oracle</b><span>Conversei com profissionais sobre trajetória, prática e comunicação. Saí de lá pensando em como traçar o meu caminho.</span></li>
+      <li><b>Visita à Bloomberg</b><span>Uma aula sobre finanças pessoais, investimentos e gestão financeira.</span></li>
+      <li><b>Prouni na FIAP</b><span>Logo depois, fui aprovado para Ciência de Dados com bolsa de 100%.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="dark contact" id="contato"><div class="wrap">
+  <h2 class="rv">Vamos conversar?</h2>
+  <p class="rv">Estou aberto a conversar sobre dados e novas oportunidades.</p>
+  <div class="btns rv"><a class="btn main" href="https://www.linkedin.com/in/lucassantiagodeoliveira/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/LucasSantiag0" target="_blank" rel="noopener">GitHub</a></div>
+</div></section>
+<footer>lucas.santiago · São Paulo</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const onView=(el,fn,th=.3)=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){fn();o.disconnect()}},{threshold:th}).observe(el);
+
+// classificador
+(function(){
+  const msgs=[['Fui cobrado duas vezes',0],['Quero renegociar a dívida',1],['Ninguém retornou meu contato',2],['Boleto com valor errado',0],['Como funciona o acordo?',1],['Atendente não resolveu',2],['Pedido de documento',3],['Cobrança após pagar',0],['Parcelas do acordo',1],['Demora na resposta',2],['Atualização de cadastro',3],['Juros que não entendi',0]];
+  const q=document.getElementById('queue'), bins=[...document.querySelectorAll('.bin')], hrs=document.getElementById('hrs'), prog=document.getElementById('prog');
+  const counts=[0,0,0,0]; let i=0, done=0, started=false;
+  function add(){const m=msgs[i%msgs.length]; const d=document.createElement('div'); d.className='msg'; d.textContent=m[0]; d.dataset.c=m[1]; q.appendChild(d); i++}
+  for(let k=0;k<4;k++) add();
+  function tick(){
+    const first=q.querySelector('.msg:not(.go)'); if(!first) return;
+    const c=+first.dataset.c; first.classList.add('go');
+    setTimeout(()=>{first.remove(); add()},500);
+    counts[c]++; bins[c].querySelector('b').textContent=counts[c];
+    bins.forEach(b=>b.classList.remove('hit')); bins[c].classList.add('hit');
+    done++; const h=Math.min(26,Math.round(done*26/24)); hrs.textContent=h; prog.style.width=Math.min(100,done/24*100)+'%';
+    if(done>=24){ setTimeout(()=>{done=0;counts.fill(0);bins.forEach(b=>{b.querySelector('b').textContent=0;b.classList.remove('hit')});hrs.textContent=0;prog.style.width='0'},2600); }
+  }
+  setInterval(()=>{ if(started && !document.hidden) tick() },900);
+  started=true; tick();
+})();
+
+// safras
+(function(){
+  const data=[
+    ['2023 · Dyna','Jovem Aprendiz em contas a pagar','Meu primeiro trabalho, remoto, numa indústria do setor automotivo com mais de 69 anos.',['Lançamento de pagamentos no TOTVS Protheus','Confirmação de entrada de notas com fornecedores','Organização e arquivo dos lotes de pagamento']],
+    ['2024 · Instituto PROA e Senac','Desenvolvedor Web Full Stack','Seis meses intensivos depois de um processo com mais de 3 mil candidatos. Foi onde descobri a área de dados.',['Product Owner da Neuron IA','API em C# e ASP.NET Core','Desenhei meu mapa de carreira no GitHub']],
+    ['2025 · FIAP e Itaú','Ciência de Dados e estágio','Entrei na FIAP pelo Prouni, com bolsa de 100%, e comecei o estágio em Análise de Dados no Itaú.',['Modelo de IA que poupa 26 h/mês','Certificações FIAP com badge de ouro','Esteiras na AWS e dashboards']],
+    ['2026 · Itaú','Analista Jr de recuperação de crédito','Efetivado em agosto. Sigo nas políticas de recuperação de crédito, agora como analista.',['Acompanhamento de safras das políticas','Análise de dados com AWS','Efetivado como Analista Júnior em agosto']]
+  ];
+  const cols=[...document.querySelectorAll('.col')], det=document.getElementById('detail');
+  function show(i){cols.forEach((c,k)=>c.classList.toggle('cur',k===i)); const d=data[i]; det.innerHTML='<span class="mono">'+d[0]+'</span><h3 style="margin-top:6px">'+d[1]+'</h3><p>'+d[2]+'</p><ul>'+d[3].map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
+  cols.forEach((c,i)=>c.addEventListener('click',()=>show(i)));
+  show(3);
+  onView(document.getElementById('chart'),()=>cols.forEach((c,k)=>setTimeout(()=>c.querySelector('.b').style.height=c.dataset.h+'%',k*180)));
+})();
+
+// mapa
+(function(){
+  const items=[...document.querySelectorAll('#map li')], ok=items.filter(l=>l.hasAttribute('data-ok'));
+  document.getElementById('mtxt').textContent='0 de '+items.length;
+  onView(document.getElementById('map'),()=>{
+    ok.forEach((l,k)=>setTimeout(()=>{l.classList.add('ok'); document.getElementById('mtxt').textContent=(k+1)+' de '+items.length; document.getElementById('mfill').style.width=((k+1)/items.length*100)+'%'},300+k*140));
+  },.2);
+})();
+</script>
+</body>
+</html>
